@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FolioSheet — Auto-Fit Exam Cheat Sheet &amp; Index Card Studio</title>
+<meta name="description" content="Turn Markdown and LaTeX notes into exact 1-page, 2-page, or 3×5 index card exam cheat sheets. 100% offline, private, zero subscriptions.">
+<!-- __HEAD_INJECT__ -->
+</head>
+<body>
+<div class="app-shell">
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="brand" href="<!-- __HOME_HREF__ -->" title="FolioSheet">
+        <span class="brand-logo" id="brand-logo"></span>
+        <span class="brand-name">FolioSheet</span>
+        <span class="brand-tag" id="brand-tag">PRO</span>
+      </a>
+      <span class="vsep"></span>
+      <button class="btn" id="btn-sheets"><span class="ico"></span><span class="btn-txt hide-sm">Sheets</span></button>
+      <input type="text" class="sheet-title-input" id="sheet-title-input" aria-label="Sheet title" value="Calculus I & II">
+    </div>
+    <div class="topbar-right">
+      <button class="btn" id="btn-templates"><span class="ico"></span><span class="btn-txt hide-sm">Templates</span></button>
+      <button class="btn" id="btn-prompts"><span class="ico"></span><span class="btn-txt hide-sm">AI Prompts</span></button>
+      <button class="btn btn-sm" id="btn-lang" title="Switch language"><span class="ico"></span><span class="btn-txt">中文</span></button>
+      <button class="btn btn-pro" id="btn-upgrade"><span class="ico"></span><span class="btn-txt">Get Pro</span></button>
+      <button class="btn btn-ink" id="btn-export"><span class="ico"></span><span class="btn-txt">Export / PDF</span></button>
+    </div>
+  </header>
+
+  <!-- Control Ribbon -->
+  <div class="ribbon">
+    <div class="ribbon-group">
+      <span class="ctl-label hide-sm" id="lbl-target">Target</span>
+      <div class="seg" id="seg-target" role="group" aria-label="Target pages">
+        <button data-val="1" class="is-active">1p</button>
+        <button data-val="2">2p</button>
+        <button data-val="3">3p</button>
+        <button data-val="4">4p</button>
+        <button data-val="0">Auto</button>
+      </div>
+      <button class="btn btn-primary btn-sm" id="btn-autofit" style="height:27px;padding:0 10px">
+        <span class="ico"></span><span class="btn-txt">Auto-Fit</span>
+      </button>
+
+      <span class="vsep hide-sm"></span>
+      <span class="ctl-label hide-sm" id="lbl-paper">Paper</span>
+      <select class="ctl-select" id="sel-paper" aria-label="Paper size"></select>
+      <div class="seg" id="seg-orient" role="group" aria-label="Orientation">
+        <button data-val="portrait" id="btn-orient-p" title="Portrait"></button>
+        <button data-val="landscape" id="btn-orient-l" title="Landscape" class="is-active"></button>
+      </div>
+
+      <span class="ctl-label hide-sm" id="lbl-cols">Cols</span>
+      <select class="ctl-select" id="sel-cols" aria-label="Columns">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3" selected>3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+      </select>
+
+      <span class="ctl-label hide-sm" id="lbl-theme">Theme</span>
+      <select class="ctl-select" id="sel-theme" aria-label="Theme"></select>
+
+      <div class="popover-anchor">
+        <button class="btn btn-outline btn-sm" id="btn-layout" style="height:27px">
+          <span class="ico"></span><span class="btn-txt">Layout</span>
+        </button>
+        <div class="popover" id="layout-popover">
+          <h4><span id="pop-heading">Layout &amp; Typography</span><button class="btn btn-sm" id="btn-reset-layout" style="font-size:11px;color:var(--accent)">Reset</button></h4>
+          <div class="pop-row">
+            <div class="pop-row-head"><span id="plbl-pt">Font Size</span><span id="rng-pt-val">7.0 pt</span></div>
+            <input type="range" id="rng-pt" min="3.8" max="12" step="0.1" value="7.0">
+          </div>
+          <div class="pop-row">
+            <div class="pop-row-head"><span id="plbl-lh">Line Height</span><span id="rng-lh-val">1.20</span></div>
+            <input type="range" id="rng-lh" min="1.02" max="1.55" step="0.02" value="1.20">
+          </div>
+          <div class="pop-grid-2">
+            <div class="pop-row">
+              <div class="pop-row-head"><span id="plbl-margin">Margin</span><span id="rng-margin-val">6.0 mm</span></div>
+              <input type="range" id="rng-margin" min="1.5" max="16" step="0.5" value="6.0">
+            </div>
+            <div class="pop-row">
+              <div class="pop-row-head"><span id="plbl-cgap">Column Gap</span><span id="rng-cgap-val">3.0 mm</span></div>
+              <input type="range" id="rng-cgap" min="1" max="10" step="0.2" value="3.0">
+            </div>
+            <div class="pop-row">
+              <div class="pop-row-head"><span id="plbl-kgap">Card Gap</span><span id="rng-kgap-val">2.4 mm</span></div>
+              <input type="range" id="rng-kgap" min="0.8" max="8" step="0.2" value="2.4">
+            </div>
+            <div class="pop-row">
+              <div class="pop-row-head"><span id="plbl-cpad">Card Padding</span><span id="rng-cpad-val">4.5 px</span></div>
+              <input type="range" id="rng-cpad" min="1.5" max="10" step="0.5" value="4.5">
+            </div>
+          </div>
+          <div class="pop-divider"></div>
+          <div class="pop-grid-2">
+            <div class="pop-row">
+              <div class="pop-row-head"><span id="plbl-pack">Packing Mode</span></div>
+              <select class="ctl-select" id="sel-pack" style="width:100%">
+                <option value="sequential">Reading Order</option>
+                <option value="dense">Dense Pack</option>
+              </select>
+            </div>
+            <div class="pop-row">
+              <div class="pop-row-head"><span id="plbl-font">Font</span></div>
+              <select class="ctl-select" id="sel-font" style="width:100%"></select>
+            </div>
+            <div class="pop-row">
+              <div class="pop-row-head"><span id="plbl-img">Image Ink-Saver</span></div>
+              <select class="ctl-select" id="sel-imgfilter" style="width:100%"></select>
+            </div>
+            <div class="pop-row">
+              <div class="pop-row-head"><span id="plbl-carrier">Print Carrier</span></div>
+              <select class="ctl-select" id="sel-carrier" style="width:100%">
+                <option value="letter">US Letter</option>
+                <option value="a4">A4</option>
+              </select>
+            </div>
+          </div>
+          <div class="pop-divider"></div>
+          <label class="pop-check"><input type="checkbox" id="chk-autocols" checked><span id="plbl-autocols">Optimize column count during Auto-Fit</span></label>
+          <label class="pop-check"><input type="checkbox" id="chk-header" checked><span id="plbl-header">Title Header</span></label>
+          <label class="pop-check"><input type="checkbox" id="chk-cutmarks" checked><span id="plbl-cutmarks">Crop Marks (Cards)</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="ribbon-group">
+      <div class="status-pill is-ok" id="status-pill" title="Click when overflowing to Auto-Fit"></div>
+    </div>
+  </div>
+
+  <!-- Mobile View Toggle -->
+  <div class="mobile-tabs">
+    <button id="mtab-editor">Editor</button>
+    <button id="mtab-preview" class="is-active">Preview</button>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="workspace" id="workspace" data-mobile-view="preview">
+    <section class="editor-pane" id="editor-pane">
+      <div class="editor-toolbar">
+        <button class="btn" id="btn-outline" title="Toggle section card outline"><span class="ico"></span><span class="btn-txt">Outline</span></button>
+        <span class="vsep"></span>
+        <button class="btn" id="tb-card" title="Insert section card">## Card</button>
+        <button class="btn" id="tb-math" title="Inline LaTeX (Ctrl+M)">$x$</button>
+        <button class="btn" id="tb-block" title="Display LaTeX (Ctrl+Shift+M)">$$</button>
+        <button class="btn" id="tb-code" title="Code block">Code</button>
+        <button class="btn" id="tb-table" title="Markdown table">Table</button>
+        <button class="btn" id="tb-callout" title="Callout box">Box</button>
+        <button class="btn" id="tb-img" title="Insert image"><span class="ico"></span><span class="btn-txt">Image</span></button>
+        <button class="btn" id="tb-break" title="Page break">Page Break</button>
+        <span class="spacer"></span>
+        <button class="btn" id="tb-help" title="Shortcuts & syntax"><span class="ico"></span><span class="btn-txt">Help</span></button>
+      </div>
+      <div class="editor-body">
+        <aside class="outline-rail" id="outline-rail" aria-label="Card outline"></aside>
+        <textarea class="md-textarea" id="md-editor" spellcheck="false" aria-label="Markdown editor"></textarea>
+      </div>
+      <div class="editor-footer">
+        <span id="editor-stats">0 words</span>
+        <span id="saved-label">Saved locally</span>
+      </div>
+    </section>
+
+    <div class="resizer" id="resizer" role="separator" aria-orientation="vertical"></div>
+
+    <section class="preview-pane" aria-label="Sheet preview">
+      <div class="preview-scroll" id="preview-scroll">
+        <div id="sheet-stage-scaler">
+          <div class="sheet-stage-wrap" id="sheet-stage-wrap">
+            <div class="sheet-stage" id="sheet-stage"></div>
+          </div>
+        </div>
+      </div>
+      <div class="zoom-bar">
+        <button id="btn-zoom-out" title="Zoom out"><span class="ico"></span></button>
+        <span class="zoom-val" id="zoom-val">90%</span>
+        <button id="btn-zoom-in" title="Zoom in"><span class="ico"></span></button>
+        <button id="btn-zoom-fit" title="Fit width"><span class="btn-txt">Fit</span></button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Sheets Drawer -->
+<aside class="drawer" id="sheets-drawer" aria-label="Saved sheets">
+  <div class="drawer-head">
+    <h3 id="drawer-title">Sheets</h3>
+    <button class="btn btn-icon" id="drawer-close" aria-label="Close"></button>
+  </div>
+  <div class="drawer-body" id="drawer-body"></div>
+  <div class="drawer-foot">
+    <button class="btn btn-primary" id="btn-new-sheet"><span class="ico"></span><span class="btn-txt">New Blank Sheet</span></button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+      <button class="btn btn-outline btn-sm" id="btn-import-md"><span class="ico"></span><span class="btn-txt">Import .md</span></button>
+      <button class="btn btn-outline btn-sm" id="btn-import-json"><span class="ico"></span><span class="btn-txt">Import JSON</span></button>
+    </div>
+    <button class="btn btn-outline btn-sm" id="btn-export-all"><span class="ico"></span><span class="btn-txt">Backup JSON</span></button>
+    <div id="drawer-storage" style="font-size:10.5px;color:var(--ink-3);text-align:center"></div>
+  </div>
+</aside>
+
+<!-- Backdrop + Modal Host -->
+<div class="backdrop" id="backdrop">
+  <div id="modal-host"></div>
+</div>
+
+<!-- Hidden File Inputs -->
+<input type="file" id="file-img" accept="image/*" hidden>
+<input type="file" id="file-md" accept=".md,.txt,.markdown" multiple hidden>
+<input type="file" id="file-json" accept=".json" hidden>
+
+<!-- Toasts -->
+<div class="toast-rack" id="toast-rack" aria-live="polite"></div>
+
+<!-- __BODY_INJECT__ -->
+</body>
+</html>

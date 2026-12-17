@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FolioSheet — Open-Source Offline Auto-Fit Exam Cheat Sheet Studio</title>
+<meta name="description" content="Free, MIT-licensed, zero-dependency exam cheat sheet and index card studio. Paste Markdown & LaTeX, click Auto-Fit to fit exactly 1–2 pages or 3×5 index cards, and print crisp vector PDFs offline.">
+<link rel="stylesheet" href="./landing.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./index.html">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="7" fill="#0F172A"/>
+        <rect x="6.5" y="7" width="19" height="18" rx="2" fill="#FFFFFF"/>
+        <rect x="8.5" y="9" width="6.5" height="6" rx="1" fill="#2563EB"/>
+        <rect x="17" y="9" width="6.5" height="3.2" rx="0.8" fill="#0D9488"/>
+        <rect x="17" y="13.8" width="6.5" height="9.2" rx="1" fill="#E2E8F0"/>
+        <rect x="8.5" y="16.8" width="6.5" height="6.2" rx="1" fill="#CBD5E1"/>
+      </svg>
+      <span>FolioSheet</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#templates">18 Templates</a>
+      <a href="#compare">Compare</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-outline js-repo" href="./FolioSheet.html" download>Download Offline HTML</a>
+      <a class="btn btn-primary" href="./studio.html">Open Studio →</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Free &amp; Open Source (MIT) · 100% Offline · Zero Dependencies</div>
+    <h1>Fit an entire semester onto <em>one crisp exam sheet</em> — in one click.</h1>
+    <p class="lead">
+      Paste Markdown, LaTeX math, code, or screenshots from ChatGPT, Claude, or Gemini.
+      FolioSheet calculates the exact largest readable font size to fit <strong>1 page, 2 pages front &amp; back, or 3×5″ index cards</strong> — with zero silent overflow, no account, and no paywall.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="./studio.html">Launch Studio — No Login →</a>
+      <a class="btn btn-outline btn-lg" href="./FolioSheet.html" download>Download Single-File Offline App</a>
+    </div>
+    <div class="hero-note">Works in Chrome, Edge, Firefox &amp; Safari · Runs 100% locally · All 18 STEM templates &amp; index cards included free</div>
+
+    <div class="shot-frame">
+      <div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span></div>
+      <img src="./assets/screenshot-studio.png" alt="FolioSheet studio editing a Calculus I and II cheat sheet with live multi-column preview">
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Built for finals week, not formatting frustration</h2>
+      <p>Skip hours of broken Word tables, Overleaf compile loops, and paid cloud wrappers. Zero npm dependencies and zero external network calls.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-tag">Auto-Fit Engine</div>
+        <h3>Exact 1-page or 2-page fit</h3>
+        <p>Binary-searches font size and column count against actually measured cards (height and width), splits tall sections with <em>(cont.)</em> headers, and warns if text drops below 5.0 pt.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-tag">Index Cards</div>
+        <h3>3×5″, 4×6″ &amp; 5×7″ crop marks</h3>
+        <p>Allowed one index card front &amp; back? FolioSheet prints exact-scale cards centered on US Letter or A4 with dashed corner crop marks. Print at 100% and trim.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-tag">Bring Your Own AI</div>
+        <h3>Paste straight from any AI</h3>
+        <p>Automatically converts <code>\(...\)</code> and <code>\[...\]</code> from ChatGPT, Claude, and Gemini while keeping code blocks and currency safe. Includes 8 copy-paste extraction prompts.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-tag">STEM Typography</div>
+        <h3>Native vector LaTeX &amp; code</h3>
+        <p>Built-in LaTeX-to-MathML Core renderer for fractions, matrices, integrals, cases, and Greek symbols, plus GFM tables, callouts (<code>[!warn]</code>, <code>[!thm]</code>), and syntax-highlighted code.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-tag">Ink-Saver &amp; Themes</div>
+        <h3>6 print themes + dark-slide invert</h3>
+        <p>Paste lecture slide screenshots and invert dark-mode backgrounds in one click. Pick Classic B&amp;W for library laser printers or STEM Color for quick scanning.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-tag">Own Your Files</div>
+        <h3>PDF, Overleaf .tex &amp; HTML</h3>
+        <p>Print crisp 1:1 vector PDFs, export compilable Overleaf-ready <code>.tex</code>, share a standalone <code>.html</code> snapshot, or keep your raw <code>.md</code> forever. Zero watermark.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-soft">
+  <div class="wrap">
+    <div class="showcase-row">
+      <div class="showcase-img">
+        <img src="./assets/screenshot-index-card.png" alt="FolioSheet 3x5 inch front and back index card mode with crop marks">
+      </div>
+      <div class="showcase-copy">
+        <h3>Print-ready 3×5″, 4×6″, and 5×7″ index cards</h3>
+        <p>Draft in clean Markdown, split Front and Back with <code>---page---</code>, and print at 100% scale on standard Letter or A4.</p>
+        <ul>
+          <li>Exact physical millimeter dimensions &amp; dashed trim guides</li>
+          <li>Dedicated Ultra-Dense pure-black theme for sharp 5–6 pt micro-print</li>
+          <li>Auto-Fit optimizes 1 vs 2 columns on tiny card layouts</li>
+        </ul>
+      </div>
+    </div>
+    <div class="showcase-row">
+      <div class="showcase-copy">
+        <h3>Full control without CSS or LaTeX boilerplate</h3>
+        <p>Color-code cards with <code>[blue]</code>, <code>[rose]</code>, or <code>[amber]</code>, mute a section with <code>[hide]</code> instead of deleting it when trimming to 1 page, and toggle Reading Order vs Dense Pack.</p>
+        <ul>
+          <li>Click any card in the preview to jump straight to its line</li>
+          <li>Switch instantly between English and 中文 UI (full CJK font support)</li>
+          <li>Merge multiple lecture <code>.md</code> files into one final review sheet</li>
+        </ul>
+      </div>
+      <div class="showcase-img">
+        <img src="./assets/screenshot-themes.png" alt="FolioSheet outline panel and Blueprint theme for Physics">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="templates">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>18 verified starter templates included</h2>
+      <p>Every formula checked for clean rendering. Open any template, trim what your professor skipped, and print in minutes.</p>
+    </div>
+    <div class="tpl-chips">
+      <span class="tpl-chip">Calculus I &amp; II</span>
+      <span class="tpl-chip">Multivariable Calculus</span>
+      <span class="tpl-chip">Linear Algebra</span>
+      <span class="tpl-chip">Differential Equations</span>
+      <span class="tpl-chip">Probability &amp; Statistics</span>
+      <span class="tpl-chip">Discrete Mathematics</span>
+      <span class="tpl-chip">Data Structures &amp; Algorithms</span>
+      <span class="tpl-chip">Machine Learning</span>
+      <span class="tpl-chip">Operating Systems</span>
+      <span class="tpl-chip">Databases &amp; SQL</span>
+      <span class="tpl-chip">Physics I: Mechanics</span>
+      <span class="tpl-chip">Physics II: E&amp;M</span>
+      <span class="tpl-chip">General Chemistry</span>
+      <span class="tpl-chip">Organic Chemistry I/II</span>
+      <span class="tpl-chip">Signals &amp; Systems</span>
+      <span class="tpl-chip">Microeconomics &amp; Finance</span>
+      <span class="tpl-chip">3×5″ Index Card (Front/Back)</span>
+      <span class="tpl-chip">高等数学 Bilingual</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-soft" id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How it compares</h2>
+      <p>Everything runs locally inside a single ~320 KB HTML file — no backend, no tracking, no license tiers.</p>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th class="is-us">FolioSheet (MIT)</th>
+            <th>AI Cloud Wrappers</th>
+            <th>Overleaf / LaTeX</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Cost</td><td class="is-us">Free &amp; open source</td><td>Typically €9/mo</td><td>Free (paid tiers)</td></tr>
+          <tr><td>Works 100% offline</td><td class="is-us">Yes (single HTML file)</td><td>No</td><td>No (cloud compile)</td></tr>
+          <tr><td>1-click Auto-Fit to N pages</td><td class="is-us">Yes (measured binary search)</td><td>Partial / fixed</td><td>Manual tweaking</td></tr>
+          <tr><td>3×5″ / 4×6″ / 5×7″ index cards</td><td class="is-us">Yes + crop marks</td><td>Rarely</td><td>Manual geometry</td></tr>
+          <tr><td>Account / upload required</td><td class="is-us">Never</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Use your own AI + paste fix</td><td class="is-us">Yes + 8 prompts</td><td>Locked to wrapper quota</td><td>Manual formatting</td></tr>
+          <tr><td>Overleaf .tex export</td><td class="is-us">Yes</td><td>No</td><td>Native</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2>FAQ</h2></div>
+    <div class="faq">
+      <details>
+        <summary>How does the offline single-file version work?</summary>
+        <p>Click <strong>Download Single-File Offline App</strong> to save <code>FolioSheet.html</code> (~320 KB). Double-click it to open in Chrome, Edge, Firefox, or Safari with zero internet connection.</p>
+      </details>
+      <details>
+        <summary>Does FolioSheet need an AI API key?</summary>
+        <p>No. Use whichever AI you already have (ChatGPT, Claude, Gemini). Copy one of the 8 built-in prompts, attach your slides, and paste the reply into FolioSheet — <code>\(...\)</code> and <code>\[...\]</code> math delimiters are fixed automatically.</p>
+      </details>
+      <details>
+        <summary>How do I make sure colored headers print on my PDF?</summary>
+        <p>In Chrome or Edge's print dialog, check <strong>"Background graphics"</strong> and leave Scale at <strong>100%</strong>. For black-and-white printers, pick the <em>Classic Print</em> or <em>Ultra-Dense</em> theme.</p>
+      </details>
+      <details>
+        <summary>Is my data uploaded anywhere?</summary>
+        <p>Never. All editing, LaTeX rendering, image compression, and PDF export run 100% locally in your browser with zero network requests.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>FolioSheet — MIT-licensed local-first exam cheat sheet studio · <a href="./privacy.html">Privacy</a> <span id="repo-slot"></span></p>
+  </div>
+</footer>
+
+<script src="./site-config.js"></script>
+<script>
+(function () {
+  var cfg = window.FOLIOSHEET_CONFIG || {};
+  var repo = (cfg.repoUrl || '').trim();
+  if (repo && /^https?:\/\//i.test(repo)) {
+    var slot = document.getElementById('repo-slot');
+    slot.appendChild(document.createTextNode('· '));
+    var a = document.createElement('a');
+    a.href = repo;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = 'GitHub';
+    slot.appendChild(a);
+  }
+})();
+</script>
+</body>
+</html>

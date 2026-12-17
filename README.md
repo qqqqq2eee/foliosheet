@@ -29,7 +29,7 @@ Most students already have access to ChatGPT, Claude, or Gemini; the annoying pa
 
 ## Quick Use
 
-- **Web / GitHub Pages**: Open `docs/index.html` (or enable GitHub Pages on `/docs`).
+- **Live demo (GitHub Pages)**: https://qqqqq2eee.github.io/foliosheet/
 - **Offline single file**: Download and double-click `docs/FolioSheet.html` in Chrome, Edge, Firefox, or Safari.
 - **Browser extension**: Run `node scripts/build.mjs` and load `dist-extension/` as an unpacked extension in `chrome://extensions` or `edge://extensions`.
 
@@ -41,6 +41,12 @@ node scripts/build.mjs              # Build docs/, dist-web/, dist-offline/, dis
 node scripts/generate-icons.mjs     # Regenerate PNG icons (requires Chrome or Edge)
 node scripts/verify-and-capture.mjs # Headless Chrome verification & screenshot refresh
 ```
+
+## Disclaimer & Maintenance
+
+- **Formula accuracy & exam rules**: The bundled starter templates are provided for convenience and may contain typos or omit course-specific conventions. Always double-check formulas against your own syllabus and follow your institution's exam rules.
+- **No data collection**: Everything runs strictly in your own browser with zero network calls, servers, analytics, or tracking.
+- **As-is / unmaintained**: This project is released as-is under the MIT License and is **not actively maintained**. Feel free to fork, modify, or self-host it for your own needs.
 
 ## License
 

@@ -26,7 +26,7 @@ const CALLOUT_META = {
 function sanitizeUrl(raw, allowDataImage = false) {
   const s = String(raw || '').trim();
   if (!s) return '';
-  if (allowDataImage && /^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);base64,[A-Za-z0-9+/=\s]+$/i.test(s)) {
+  if (allowDataImage && /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(s)) {
     return s.replace(/\s+/g, '');
   }
   if (/^https?:\/\//i.test(s) || /^\.{0,2}\//.test(s)) {

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FolioSheet</title>
+<link rel="stylesheet" href="./popup.css">
+</head>
+<body>
+  <div class="head">
+    <img src="icons/icon-32.png" width="24" height="24" alt="">
+    <div>
+      <div class="title">FolioSheet</div>
+      <div class="sub">Offline Cheat Sheet Studio</div>
+    </div>
+  </div>
+
+  <button class="btn primary" id="open-studio">Open Full Studio →</button>
+
+  <div class="quick">
+    <label for="clip-text">Quick-paste from ChatGPT / Claude / web:</label>
+    <textarea id="clip-text" rows="4" placeholder="Paste equations or notes here (LaTeX \(...\) auto-fixed)…"></textarea>
+    <button class="btn outline" id="send-clip">Append to Sheet &amp; Open</button>
+  </div>
+
+  <div class="foot">100% local · Right-click any selected text on a page to clip.</div>
+  <script src="./popup.js"></script>
+</body>
+</html>

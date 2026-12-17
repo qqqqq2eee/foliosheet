@@ -2426,7 +2426,7 @@ const CALLOUT_META = {
 function sanitizeUrl(raw, allowDataImage = false) {
   const s = String(raw || '').trim();
   if (!s) return '';
-  if (allowDataImage && /^data:image\/(png|jpeg|jpg|webp|gif|svg\+xml);base64,[A-Za-z0-9+/=\s]+$/i.test(s)) {
+  if (allowDataImage && /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(s)) {
     return s.replace(/\s+/g, '');
   }
   if (/^https?:\/\//i.test(s) || /^\.{0,2}\//.test(s)) {
@@ -3335,128 +3335,34 @@ __exp.exportToStandaloneHtml = exportToStandaloneHtml;
 
 },
 "src/core/license.js": function(__exp, __req) {
-// Clean edition & optional Pro license activation (Lemon Squeezy CORS-native or custom endpoint).
-// Offline Gumroad ZIP builds with EDITION = 'pro' unlock every feature out of the box.
-
-const LICENSE_STORAGE_KEY = 'foliosheet_license_v1';
+// FolioSheet is free and open-source under the MIT License (all features unlocked, zero network calls).
 
 function getRuntimeConfig() {
   const winCfg = (typeof window !== 'undefined' && window.FOLIOSHEET_CONFIG) || {};
-  const buildEdition = (typeof window !== 'undefined' && window.__FOLIOSHEET_EDITION__) || 'open';
   return {
-    edition: winCfg.edition || buildEdition, // 'open' (MIT, all features unlocked) | 'pro' | 'freemium'
+    edition: 'open',
     repoUrl: (winCfg.repoUrl || '').trim(),
-    checkoutUrl: (winCfg.checkoutUrl || '').trim(),
-    priceLabel: winCfg.priceLabel || 'Free (MIT)',
-    priceLabelZh: winCfg.priceLabelZh || '免费开源 (MIT)',
-    lemonStoreId: String(winCfg.lemonStoreId || '').trim(),
-    customVerifyUrl: (winCfg.customVerifyUrl || '').trim(),
-    supportEmail: (winCfg.supportEmail || '').trim(),
+    priceLabel: 'Free (MIT)',
+    priceLabelZh: '免费开源 (MIT)',
   };
 }
 
 function getStoredLicense() {
-  try {
-    const raw = localStorage.getItem(LICENSE_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (parsed && parsed.active && parsed.key) return parsed;
-  } catch {
-    // ignore storage errors
-  }
   return null;
 }
 
-function clearStoredLicense() {
-  try {
-    localStorage.removeItem(LICENSE_STORAGE_KEY);
-  } catch {
-    // ignore
-  }
-}
+function clearStoredLicense() {}
 
 function isProUnlocked() {
-  const cfg = getRuntimeConfig();
-  if (cfg.edition === 'open' || cfg.edition === 'pro') return true;
-  return !!getStoredLicense();
+  return true;
 }
 
-async function activateLicenseKey(rawKey) {
-  const key = String(rawKey || '').trim();
-  if (key.length < 8) {
-    return { ok: false, error: 'Please enter a valid license key.' };
-  }
-  const cfg = getRuntimeConfig();
-  if (cfg.edition === 'pro') {
-    return { ok: true, message: 'This offline edition is already Pro.' };
-  }
-
-  // Option A: Custom verification endpoint (e.g. bundled Cloudflare Worker for Gumroad)
-  if (cfg.customVerifyUrl) {
-    try {
-      const res = await fetch(cfg.customVerifyUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ license_key: key, instance_name: 'FolioSheet Web' }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && (data.valid || data.activated || data.success)) {
-        const record = { active: true, key: maskKey(key), provider: 'custom', activatedAt: Date.now() };
-        localStorage.setItem(LICENSE_STORAGE_KEY, JSON.stringify(record));
-        return { ok: true, record };
-      }
-      return { ok: false, error: data.error || data.message || 'License key could not be verified.' };
-    } catch {
-      return { ok: false, error: 'Network error contacting license server. Please try again.' };
-    }
-  }
-
-  // Option B: Lemon Squeezy direct browser License API (supports CORS)
-  if (cfg.lemonStoreId) {
-    try {
-      const res = await fetch('https://api.lemonsqueezy.com/v1/licenses/activate', {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: new URLSearchParams({
-          license_key: key,
-          instance_name: `FolioSheet-${navigator.platform || 'browser'}`,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      const storeMatch = !data?.meta?.store_id || String(data.meta.store_id) === cfg.lemonStoreId;
-      if (res.ok && data.activated && storeMatch) {
-        const record = {
-          active: true,
-          key: maskKey(key),
-          provider: 'lemonsqueezy',
-          instanceId: data?.instance?.id || '',
-          activatedAt: Date.now(),
-        };
-        localStorage.setItem(LICENSE_STORAGE_KEY, JSON.stringify(record));
-        return { ok: true, record };
-      }
-      return { ok: false, error: data.error || 'Invalid or already maxed-out license key.' };
-    } catch {
-      return { ok: false, error: 'Network error contacting Lemon Squeezy.' };
-    }
-  }
-
-  return {
-    ok: false,
-    error: 'Online license verification is not configured on this host yet. Buyers of the Gumroad offline ZIP get FolioSheet Pro pre-unlocked.',
-  };
+async function activateLicenseKey() {
+  return { ok: true, message: 'All features are already unlocked (MIT open-source edition).' };
 }
 
-function maskKey(key) {
-  if (key.length <= 8) return '****';
-  return `${key.slice(0, 4)}…${key.slice(-4)}`;
-}
-
-function isCheckoutConfigured(cfg = getRuntimeConfig()) {
-  return Boolean(cfg.checkoutUrl && /^https?:\/\//i.test(cfg.checkoutUrl) && !cfg.checkoutUrl.includes('YOUR-'));
+function isCheckoutConfigured() {
+  return false;
 }
 
 __exp.getRuntimeConfig = getRuntimeConfig; __exp.getStoredLicense = getStoredLicense; __exp.clearStoredLicense = clearStoredLicense; __exp.isProUnlocked = isProUnlocked; __exp.activateLicenseKey = activateLicenseKey; __exp.isCheckoutConfigured = isCheckoutConfigured;
@@ -3554,7 +3460,7 @@ const STRINGS = {
     haveKey: 'Already have a license key?',
     activate: 'Activate',
     keyPlaceholder: 'Paste your license key…',
-    checkoutNotSet: 'Checkout URL is not set yet. Open site-config.js and paste your Gumroad or Lemon Squeezy link.',
+    checkoutNotSet: 'FolioSheet is free and open-source under the MIT License.',
     proFeatureToast: 'Pro feature — unlock lifetime access or use the offline Pro edition.',
     normalizedToast: (n) => `Auto-fixed ${n} LaTeX equation(s) from AI paste`,
     autoFitOk: (pt, c, p) => `Auto-Fit: ${pt.toFixed(1)} pt · ${c} col${c > 1 ? 's' : ''} · ${p} page${p > 1 ? 's' : ''}`,
@@ -3670,7 +3576,7 @@ const STRINGS = {
     haveKey: '已有激活码？',
     activate: '激活',
     keyPlaceholder: '粘贴你的 License Key…',
-    checkoutNotSet: '尚未配置收款链接。请在 site-config.js 中填入你的 Gumroad 或 Lemon Squeezy 链接。',
+    checkoutNotSet: 'FolioSheet 已基于 MIT 协议完全免费开源。',
     proFeatureToast: '此为 Pro 功能，升级买断版或使用离线 Pro 包即可解锁。',
     normalizedToast: (n) => `已自动修复粘贴内容中的 ${n} 处 LaTeX 公式`,
     autoFitOk: (pt, c, p) => `已适配：${pt.toFixed(1)} pt · ${c} 栏 · 刚好 ${p} 页`,
